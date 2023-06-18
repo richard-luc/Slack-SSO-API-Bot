@@ -1,0 +1,28 @@
+{
+  "name": "slack-sso-api-bot",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^0.16.2",
+    "dotenv": "^4.0.0",
+    "node-dash-button": "^0.6.1"
+  },
+  "devDependencies": {
+    "eslint": "^4.5.0",
+    "eslint-config-prettier": "^2.3.0",
+    "eslint-plugin-prettier": "^2.2.0",
+    "husky": "^0.14.3",
+    "lint-staged": "^4.0.4",
+    "prettier": "^1.6.1"
+  },
+  "scripts": {
+    "precommit": "lint-staged",
+    "lint": "eslint src/*.js legacy/*.js",
+    "legacy:dash": "node legacy/dash-button-signin.js",
+    "start": "node src/server.js"
+  },
+  "lint-staged": {
+    "*.js": ["prettier --write --no-semi --single-quote", "git add"]
+  }
+}
